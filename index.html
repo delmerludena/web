@@ -1,0 +1,977 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grupo Sur Express</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="syles.css">
+    <link rel="icon" href="assets/transporte.png">
+ 
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-custom">
+        <div class="container">
+            <a class="navbar-brand" href="#" >
+                <img src="assets/logo.png" alt="Grupo Sur Express" width="150" height="120">
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                    <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                        <li class="nav-item"><a class="nav-link active" aria-current="page" href="#">Inicio</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#nuestros-servicios">Servicios</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#destinos">Destinos</a></li>
+                        <li class="nav-item">
+                            <a href="https://wa.me/51953988894" target="_blank" class="nav-link whatsapp-nav">
+                                <i class="fab fa-whatsapp"></i> Contacto
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <button type="button" class="btn btn-light me-2"
+                                    data-bs-toggle="modal"
+                                    data-bs-target="#loginUserModal">
+                                Iniciar Usuario
+                            </button>
+                        </li>
+                        <li class="nav-item">
+                            <button type="button" class="btn btn-light"
+                                    data-bs-toggle="modal"
+                                    data-bs-target="#loginAdminModal">
+                                Iniciar Sesión Administrador
+                            </button>
+                        </li>
+                    </ul>
+                </div>
+                
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero-section">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-md-8 text-center">
+                    <h1>Expres Ampay</h1>
+                    <p>Descubre los mejores destinos y servicios de transporte en Perú</p>
+                    <button class="btn btn-light btn-lg mt-3" id="btnReserva"
+                    data-bs-toggle="modal"
+                    data-bs-target="#loginUserModal"
+                    >Reserva Ahora</button>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+
+    <!-- Modal Usuario -->
+    <div class="modal fade" id="loginUserModal" tabindex="-1" >
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Inicio de Sesión - Usuario</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="userLoginForm">
+                        <div class="mb-3">
+                            <label for="userEmail" class="form-label">Correo Electrónico</label>
+                            <input type="email" class="form-control" id="userEmail" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="contraseña" class="form-label">Contraseña</label>
+                            <input type="password" class="form-control" id="contraseña" required>
+                        </div>
+                        <div class="text-center">
+                            <button type="button" class="btn btn-primary w-100" onclick="submitLoginForm()">Iniciar Sesión</button>
+                        </div>
+                    </form>
+                    <hr class="my-4">
+                    <div class="text-center">
+                        <button type="button" class="btn btn-link" 
+                        data-bs-toggle="modal"
+                                    data-bs-target="#registerUserModal" >¿No tienes cuenta? Regístrate</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+<!-- Sección de Servicios -->
+<section class="services-section">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 id="nuestros-servicios">Nuestros Servicios</h2>
+            <p>Ofrecemos diversas soluciones para tu viaje</p>
+        </div>
+        <div class="row g-4 justify-content-center">
+            <!-- PREMIER -->
+            <div class="col-md-3">
+                <div class="service-card text-center">
+                    <img src="assets/bus6.png" alt="Servicio Premier" class="card-img-top">
+                    <div class="card-body">
+                        <h5 class="card-title">Premier</h5>
+                        <p>Comodidad y confort</p>
+                        
+                        <!-- Botón Ver Servicio -->
+                        <a href="#" class="btn-ver-servicio" data-bs-toggle="modal" data-bs-target="#modalPremier">VER SERVICIO</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- EJECUTIVO VIP -->
+            <div class="col-md-3">
+                <div class="service-card text-center">
+                    <img src="assets/bus2.png" alt="Ejecutivo VIP" class="card-img-top">
+                    <div class="card-body">
+                        <h5 class="card-title">Ejecutivo Vip</h5>
+                        <p>Viaja cómodo y seguro</p>
+                        <!-- Iconos -->
+                        
+                        <!-- Botón Ver Servicio -->
+                        <a href="#" class="btn-ver-servicio" data-bs-toggle="modal" data-bs-target="#modalEjecutivo">VER SERVICIO</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ECONÓMICO -->
+            <div class="col-md-3">
+                <div class="service-card text-center">
+                    <img src="assets/bus3.png" alt="Servicio Económico" class="card-img-top">
+                    <div class="card-body">
+                        <h5 class="card-title">Económico</h5>
+                        <p>Asientos con 120° de reclinación</p>
+                        <!-- Iconos -->
+                        
+                        <!-- Botón Ver Servicio -->
+                        <a href="#" class="btn-ver-servicio" data-bs-toggle="modal" data-bs-target="#modalEconomico">VER SERVICIO</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Agregar Font Awesome y Bootstrap -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css">
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<style>
+    .btn-ver-servicio {
+        display: block;
+        margin: 20px auto;
+        padding: 12px 25px;
+        background-color: #1da1f2;
+        color: white;
+        text-decoration: none;
+        font-weight: bold;
+        border-radius: 30px;
+        text-align: center;
+        font-size: 16px;
+        width: 80%;
+        transition: background 0.3s ease;
+    }
+
+    .btn-ver-servicio:hover {
+        background-color:#1da1f2;
+    }
+
+    .service-icons {
+        margin-top: 15px;
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+        text-align: center;
+    }
+
+    .icon-item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .icon-item i {
+        font-size: 24px;
+        color: #333;
+    }
+
+    .icon-item p {
+        margin-top: 5px;
+        font-size: 14px;
+        color: #555;
+    }
+</style>
+
+
+
+<!-- Modals para cada servicio -->
+<div class="modal fade" id="modalEconomico" tabindex="-1" aria-labelledby="modalEconomicoLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="modalEconomicoLabel">ECONÓMICO</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                Te ofrecemos un servicio directo, cómodo y seguro a un precio accesible para que no dejes de viajar.
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="modalEjecutivo" tabindex="-1" aria-labelledby="modalEjecutivoLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="modalEjecutivoLabel">EJECUTIVO VIP</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                Bus de 1 piso o 2 pisos  con dos salones.
+                <p></p>
+                <p>Salón Vip:Asientos ergonómicos cama 160° que permitirá a nuestros clientes descansar de una manera cómoda y placentera.</p>
+                <p></p>
+                <p>Salón Ejecutivo: Asientos ergonómico semicama 140° con servicio de entretenimiento como video y música.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="modalPremier" tabindex="-1" aria-labelledby="modalPremierLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="modalPremierLabel">PREMIER</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                Comodidad y confort
+                <p></p>
+                <p>Sabemos que relajarte en tu viaje es la mejor forma de disfrutarlo, es por ello que en nuestro Servicio Premier esta diseñado para que su cuerpo descanse en una posición ideal.</p>
+                <p></p>
+                <p>Nuestro bus cuenta con dos niveles con asientos ergonómicos en el 1er nivel cama de 160° y en el 2do nivel con asientos full flat 180° . Además, contarás con un puerto usb para tus dispositivos móviles.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Bootstrap -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css">
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Destinos más visitados Section -->
+<section class="destinations-section">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2>Destinos más visitados</h2>
+            <p>Explora los lugares favoritos de nuestros viajeros</p>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="destination-card text-center">
+                    <img src="assets/cuzco.png" alt="Cusco" class="card-img-top">
+                    <div class="card-body">
+                        <h5 class="card-title">Cusco</h5>
+                        <p class="card-text">Descubre la magia de la antigua capital del Imperio Inca.</p>
+                        <button class="btn btn-primary" onclick="mostrarInfo('Cusco', 'Descubre la magia de la antigua capital del Imperio Inca. Rica en historia y cultura, es la puerta de entrada a Machu Picchu.')">Ver más información</button>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="destination-card text-center">
+                    <img src="assets/arequipa.png" alt="Arequipa" class="card-img-top">
+                    <div class="card-body">
+                        <h5 class="card-title">Arequipa</h5>
+                        <p class="card-text">Visita la Ciudad Blanca y sus impresionantes paisajes volcánicos.</p>
+                        <button class="btn btn-primary" onclick="mostrarInfo('Arequipa', 'Arequipa, la Ciudad Blanca, es famosa por su arquitectura de sillar y su cercanía al majestuoso volcán Misti.')">Ver más información</button>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="destination-card text-center">
+                    <img src="assets/ica.png" alt="Ica" class="card-img-top">
+                    <div class="card-body">
+                        <h5 class="card-title">Ica</h5>
+                        <p class="card-text">Explora las dunas y disfruta del pisco en la tierra del eterno sol.</p>
+                        <button class="btn btn-primary" onclick="mostrarInfo('Ica', 'Ica es el destino ideal para los amantes del sol, el desierto y la aventura. Destaca la Huacachina y la tradición vitivinícola.')">Ver más información</button>
+                    </div>
+                </div>
+            </div>
+             <div class="col-md-4">
+                <div class="destination-card text-center">
+                    <img src="assets/arequipa.png" alt="Arequipa" class="card-img-top">
+                    <div class="card-body">
+                        <h5 class="card-title">Abancay</h5>
+                        <p class="card-text">Visita la Ciudad Blanca y sus impresionantes paisajes volcánicos.</p>
+                        <button class="btn btn-primary" onclick="mostrarInfo('Arequipa', 'Arequipa, la Ciudad Blanca, es famosa por su arquitectura de sillar y su cercanía al majestuoso volcán Misti.')">Ver más información</button>
+                    </div>
+                </div>
+            </div> <div class="col-md-4">
+                <div class="destination-card text-center">
+                    <img src="assets/arequipa.png" alt="Arequipa" class="card-img-top">
+                    <div class="card-body">
+                        <h5 class="card-title">Andahuaylas</h5>
+                        <p class="card-text">Visita la Ciudad Blanca y sus impresionantes paisajes volcánicos.</p>
+                        <button class="btn btn-primary" onclick="mostrarInfo('Arequipa', 'Arequipa, la Ciudad Blanca, es famosa por su arquitectura de sillar y su cercanía al majestuoso volcán Misti.')">Ver más información</button>
+                    </div>
+                </div>
+            </div> <div class="col-md-4">
+                <div class="destination-card text-center">
+                    <img src="assets/arequipa.png" alt="Arequipa" class="card-img-top">
+                    <div class="card-body">
+                        <h5 class="card-title">Ayacucho</h5>
+                        <p class="card-text">Visita la Ciudad Blanca y sus impresionantes paisajes volcánicos.</p>
+                        <button class="btn btn-primary" onclick="mostrarInfo('Arequipa', 'Arequipa, la Ciudad Blanca, es famosa por su arquitectura de sillar y su cercanía al majestuoso volcán Misti.')">Ver más información</button>
+                    </div>
+                </div>
+            </div> <div class="col-md-4">
+                <div class="destination-card text-center">
+                    <img src="assets/arequipa.png" alt="Arequipa" class="card-img-top">
+                    <div class="card-body">
+                        <h5 class="card-title">Lima</h5>
+                        <p class="card-text">Visita la Ciudad Blanca y sus impresionantes paisajes volcánicos.</p>
+                        <button class="btn btn-primary" onclick="mostrarInfo('Arequipa', 'Arequipa, la Ciudad Blanca, es famosa por su arquitectura de sillar y su cercanía al majestuoso volcán Misti.')">Ver más información</button>
+                    </div>
+                </div>
+            </div> <div class="col-md-4">
+                <div class="destination-card text-center">
+                    <img src="assets/arequipa.png" alt="Arequipa" class="card-img-top">
+                    <div class="card-body">
+                        <h5 class="card-title">puno</h5>
+                        <p class="card-text">Visita la Ciudad Blanca y sus impresionantes paisajes volcánicos.</p>
+                        <button class="btn btn-primary" onclick="mostrarInfo('Arequipa', 'Arequipa, la Ciudad Blanca, es famosa por su arquitectura de sillar y su cercanía al majestuoso volcán Misti.')">Ver más información</button>
+                    </div>
+                </div>
+            </div> <div class="col-md-4">
+                <div class="destination-card text-center">
+                    <img src="assets/arequipa.png" alt="Arequipa" class="card-img-top">
+                    <div class="card-body">
+                        <h5 class="card-title">Huancayo</h5>
+                        <p class="card-text">Visita la Ciudad Blanca y sus impresionantes paisajes volcánicos.</p>
+                        <button class="btn btn-primary" onclick="mostrarInfo('Arequipa', 'Arequipa, la Ciudad Blanca, es famosa por su arquitectura de sillar y su cercanía al majestuoso volcán Misti.')">Ver más información</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Modal para mostrar información (no afecta al modal de inicio de sesión) -->
+<div id="infoModal" class="info-modal">
+    <div class="info-modal-content">
+        <span class="info-close" onclick="cerrarModal()">&times;</span>
+        <h2 id="modal-title"></h2>
+        <p id="modal-text"></p>
+    </div>
+</div>
+
+<!-- CSS para el modal de información sin afectar otros modales -->
+<style>
+    .info-modal {
+        display: none;
+        position: fixed;
+        z-index: 1000;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0,0,0,0.4);
+    }
+    .info-modal-content {
+        background-color: white;
+        margin: 15% auto;
+        padding: 20px;
+        border: 1px solid #888;
+        width: 50%;
+        text-align: center;
+        box-shadow: 0px 4px 8px rgba(0,0,0,0.2);
+        border-radius: 10px;
+    }
+    .info-close {
+        color: #aaa;
+        float: right;
+        font-size: 28px;
+        font-weight: bold;
+        cursor: pointer;
+    }
+</style>
+
+
+<!-- CSS para el modal de información sin afectar otros modales -->
+<style>
+    .info-modal {
+        display: none;
+        position: fixed;
+        z-index: 1000;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0,0,0,0.4);
+    }
+    .info-modal-content {
+        background-color: white;
+        margin: 15% auto;
+        padding: 20px;
+        border: 1px solid #888;
+        width: 50%;
+        text-align: center;
+        box-shadow: 0px 4px 8px rgba(0,0,0,0.2);
+        border-radius: 10px;
+    }
+    .info-close {
+        color: #aaa;
+        float: right;
+        font-size: 28px;
+        font-weight: bold;
+        cursor: pointer;
+    }
+</style>
+
+<!-- JavaScript para manejar el modal de información -->
+<script>
+    function mostrarInfo(titulo, texto) {
+        document.getElementById('modal-title').innerText = titulo;
+        document.getElementById('modal-text').innerText = texto;
+        document.getElementById('infoModal').style.display = 'block';
+    }
+
+    function cerrarModal() {
+        document.getElementById('infoModal').style.display = 'none';
+    }
+</script>
+
+<!-- Sección de Nuestros Destinos -->
+<section id="destinos" class="our-destinations-section">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2>Nuestros Destinos</h2>
+            <p>Conectamos las principales ciudades del Perú</p>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-3 col-sm-6">
+                <div class="our-destinations-item" data-bs-toggle="modal" data-bs-target="#modalLima">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <h5>Lima</h5>
+                </div>
+            </div>
+            <div class="col-md-3 col-sm-6">
+                <div class="our-destinations-item" data-bs-toggle="modal" data-bs-target="#modalTrujillo">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <h5>Trujillo</h5>
+                </div>
+            </div>
+            <div class="col-md-3 col-sm-6">
+                <div class="our-destinations-item" data-bs-toggle="modal" data-bs-target="#modalChiclayo">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <h5>Chiclayo</h5>
+                </div>
+            </div>
+            <div class="col-md-3 col-sm-6">
+                <div class="our-destinations-item" data-bs-toggle="modal" data-bs-target="#modalPiura">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <h5>Piura</h5>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Modals para cada destino -->
+<div class="modal fade" id="modalLima" tabindex="-1" aria-labelledby="modalLimaLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="modalLimaLabel">Lima</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                Lima, la capital de Perú, es una ciudad vibrante con una rica historia y una gastronomía reconocida mundialmente.
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="modalTrujillo" tabindex="-1" aria-labelledby="modalTrujilloLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="modalTrujilloLabel">Trujillo</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                Trujillo es conocida como la "Ciudad de la Eterna Primavera" y es famosa por sus festivales y la cultura Moche y Chimú.
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="modalChiclayo" tabindex="-1" aria-labelledby="modalChiclayoLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="modalChiclayoLabel">Chiclayo</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                Chiclayo es una ciudad llena de historia y tradición, conocida por el Señor de Sipán y su deliciosa gastronomía norteña.
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="modalPiura" tabindex="-1" aria-labelledby="modalPiuraLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="modalPiuraLabel">Piura</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                Piura es conocida por sus hermosas playas y su clima cálido, ideal para el turismo y la pesca.
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Bootstrap y FontAwesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- Footer -->
+<footer class="footer-custom">
+    <div class="container">
+        <div class="row py-4">
+            <div class="col-md-4">
+                <h5>Acerca de Nosotros</h5>
+                <ul>
+                    <li>Empresa peruana de transporte</li>
+                    <li>Dirección: abancay, Perú</li>
+                    <li>Teléfono: (+51) 953 988 894</li>
+                </ul>
+            </div>
+            <div class="col-md-4">
+                <h5>Enlaces Útiles</h5>
+                <ul>
+                    <li><a href="#" class="text-white">Preguntas Frecuentes</a></li>
+                    <li><a href="#" class="text-white">Políticas de Privacidad</a></li>
+                    <li><a href="#" class="text-white">Términos y Condiciones</a></li>
+                </ul>
+            </div>
+<!-- Asegúrate de incluir Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
+<div class="col-md-4 text-center">
+    <h5>Síguenos en Redes Sociales</h5>
+    <div class="social-links mt-3">
+        <a href="https://www.facebook.com" target="_blank" class="mx-2 facebook" title="Facebook">
+            <i class="fab fa-facebook-f fa-2x"></i>
+        </a>
+        <a href="https://twitter.com" target="_blank" class="mx-2 twitter" title="Twitter">
+            <i class="fab fa-twitter fa-2x"></i>
+        </a>
+        <a href="https://www.instagram.com" target="_blank" class="mx-2 instagram" title="Instagram">
+            <i class="fab fa-instagram fa-2x"></i>
+        </a>
+        <a href="https://www.linkedin.com" target="_blank" class="mx-2 linkedin" title="LinkedIn">
+            <i class="fab fa-linkedin-in fa-2x"></i>
+        </a>
+    </div>
+</div>
+
+<!-- Estilos CSS con efecto de neón -->
+<style>
+    .social-links a {
+        color: #ffffff; /* Color inicial blanco */
+        text-shadow: 0 0 5px #ffffff;
+        transition: 0.3s ease-in-out;
+        display: inline-block;
+    }
+
+    /* Facebook */
+    .social-links a.facebook:hover {
+        color: #1877f2;
+        text-shadow: 0 0 10px #1877f2, 0 0 20px #1877f2, 0 0 30px #1877f2;
+    }
+
+    /* Twitter */
+    .social-links a.twitter:hover {
+        color: #1da1f2;
+        text-shadow: 0 0 10px #1da1f2, 0 0 20px #1da1f2, 0 0 30px #1da1f2;
+    }
+
+    /* Instagram */
+    .social-links a.instagram:hover {
+        color: #e4405f;
+        text-shadow: 0 0 10px #e4405f, 0 0 20px #e4405f, 0 0 30px #e4405f;
+    }
+
+    /* LinkedIn */
+    .social-links a.linkedin:hover {
+        color: #0077b5;
+        text-shadow: 0 0 10px #0077b5, 0 0 20px #0077b5, 0 0 30px #0077b5;
+    }
+
+    /* Fondo oscuro opcional para resaltar el efecto */
+    body {
+        background-color: #ffffff; /* Fondo oscuro */
+        color: rgb(8, 8, 8);
+    }
+</style>
+
+
+        </div>
+    </div>
+</footer>
+<!-- Modal Usuario -->
+<div class="modal fade" id="loginUserModal" tabindex="-1" >
+<div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h5 class="modal-title">Inicio de Sesión - Usuario</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+            <form id="userLoginForm">
+                <div class="mb-3">
+                    <label for="userEmail" class="form-label">Correo Electrónico</label>
+                    <input type="email" class="form-control" id="userEmail" required>
+                </div>
+                <div class="mb-3">
+                    <label for="userPassword" class="form-label">Contraseña</label>
+                    <input type="password" class="form-control" id="userPassword" required>
+                </div>
+                <div class="text-center">
+                    <button type="button" class="btn btn-primary w-100" onclick="submitLoginForm()">Iniciar Sesión</button>
+                </div>
+            </form>
+
+            <hr class="my-4">
+
+            <div class="text-center">
+                <button type="button" class="btn btn-link" 
+                data-bs-toggle="modal"
+                            data-bs-target="#registerUserModal" >¿No tienes cuenta? Regístrate</button>
+            </div>
+        </div>
+    </div>
+</div>
+</div>
+
+<!-- Modal Administrador -->
+<div class="modal fade" id="loginAdminModal" tabindex="-1" >
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Inicio de Sesión - Administrador</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form id="adminLoginForm">
+                    <div class="mb-3">
+                        <label for="adminEmail" class="form-label">Correo Electrónico</label>
+                        <input type="email" class="form-control" id="adminEmail" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="adminPassword" class="form-label">Contraseña</label>
+                        <input type="password" class="form-control" id="adminPassword" required>
+                    </div>
+                    <div class="text-center">
+                        <button type="submit" class="btn btn-primary w-100" onclick="submitAdminLoginForm()">Iniciar Sesión</button>
+                    </div>
+                </form>
+
+                <hr class="my-4">
+
+                <div class="text-center">
+                    <button type="button" class="btn btn-link" 
+                    data-bs-toggle="modal"
+                    data-bs-target="#registerAdminModal" 
+                    >¿No tienes cuenta? Regístrate</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<!-- Modal Registro Usuario -->
+<!-- Modal Registro Usuario -->
+<div class="modal fade" id="registerUserModal" tabindex="-1" >
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Registro - Usuario</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form id="userRegisterForm">
+                    <div class="mb-3">
+                        <label for="newUserName" class="form-label">Nombre Completo</label>
+                        <input type="text" class="form-control" id="newUserName" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="newUserEmail" class="form-label">Correo Electrónico</label>
+                        <input type="email" class="form-control" id="newUserEmail" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="newUserPhone" class="form-label">Teléfono</label>
+                        <input type="text" class="form-control" id="newUserPhone" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="newUserPassword" class="form-label">Contraseña</label>
+                        <input type="password" class="form-control" id="newUserPassword" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="confirmUserPassword" class="form-label">Confirmar Contraseña</label>
+                        <input type="password" class="form-control" id="confirmUserPassword" required>
+                    </div>
+                    <input type="hidden" id="userType" value="usuario"> <!-- Tipo de usuario -->
+                    <div class="text-center">
+                        <button type="submit" class="btn btn-primary w-100">Registrarse</button>
+                    </div>
+                </form>
+
+                <hr class="my-4">
+
+                <div class="text-center">
+                    <button type="button" class="btn btn-link" onclick="showLoginModal('usuario')">¿Ya tienes cuenta? Inicia Sesión</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<!-- Modal Registro Administrador -->
+<div class="modal fade" id="registerAdminModal" tabindex="-1" >
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Registro - Administrador</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form id="adminRegisterForm">
+                    <div class="mb-3">
+                        <label for="newAdminName" class="form-label">Nombre Completo</label>
+                        <input type="text" class="form-control" id="newAdminName" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="newAdminEmail" class="form-label">Correo Electrónico</label>
+                        <input type="email" class="form-control" id="newAdminEmail" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="newAdminPhone" class="form-label">Teléfono</label>
+                        <input type="text" class="form-control" id="newAdminPhone" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="newAdminPassword" class="form-label">Contraseña</label>
+                        <input type="password" class="form-control" id="newAdminPassword" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="confirmAdminPassword" class="form-label">Confirmar Contraseña</label>
+                        <input type="password" class="form-control" id="confirmAdminPassword" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="verificationCode" class="form-label">Código de Verificación Administrador</label>
+                        <input type="text" class="form-control" id="verificationCode" required>
+                        <div id="verificationCodeFeedback" class="invalid-feedback">
+                            Por favor ingrese un código de verificación válido
+                        </div>
+                    </div>
+                    <input type="hidden" id="adminType" value="admin"> <!-- Tipo de usuario -->
+                    <div class="text-center">
+                        <button type="submit" class="btn btn-primary w-100">Registrarse</button>
+                    </div>
+                </form>
+                <hr class="my-4">
+                <div class="text-center">
+                    <button type="button" class="btn btn-link" onclick="showLoginModal('admin')">¿Ya tienes cuenta? Inicia Sesión</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="whatsapp-icon">
+    <div class="whatsapp-phone-icon">
+      <span class="whatsapp-phone">&#9743;</span>
+    </div>
+  </div>
+
+
+
+    <!-- Bootstrap JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+
+function submitAdminLoginForm() {
+    const email = document.getElementById('adminEmail').value;
+    const password = document.getElementById('adminPassword').value;
+    
+    const formData = new FormData();
+    formData.append('email', email);
+    formData.append('contraseña', password);
+    formData.append('tipo', 'admin');
+    
+    fetch('login.php', {
+        method: 'POST',
+        body: formData
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.status === 'success') {
+            alert('¡Bienvenido Administrador!');
+            window.location.href = data.redirect;
+        } else {
+            alert('Error al iniciar sesión: ' + (data.message || 'Credenciales inválidas'));
+        }
+    })
+    .catch(error => {
+        console.error('Error:', error);
+        alert('Ocurrió un error al procesar la solicitud');
+    });
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+    // Event listener para el formulario de admin
+    const adminForm = document.getElementById('adminLoginForm');
+    if (adminForm) {
+        adminForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            submitAdminLoginForm();
+        });
+    }
+});
+    function submitLoginForm() {
+        const email = document.getElementById('userEmail').value;
+        const password = document.getElementById('contraseña').value;
+        
+        const formData = new FormData();
+        formData.append('email', email);
+        formData.append('contraseña', password);
+        formData.append('tipo', 'cliente');
+        
+        fetch('login.php', {
+            method: 'POST',
+            body: formData
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.status === 'success') {
+                alert('¡Bienvenido!');
+                window.location.href = data.redirect;
+            } else {
+                alert('Error al iniciar sesión: ' + (data.message || 'Credenciales inválidas'));
+            }
+        })
+        .catch(error => {
+            console.error('Error:', error);
+            alert('Ocurrió un error al procesar la solicitud');
+        });
+    }
+
+    const modals = {
+       registerUsuario: new bootstrap.Modal(document.getElementById('registerUserModal')),
+       registerAdmin: new bootstrap.Modal(document.getElementById('registerAdminModal'))
+   };
+   
+   
+// Reemplaza el script actual por este:
+document.addEventListener('DOMContentLoaded', function() {
+    // Manejo del formulario de registro de usuario
+    document.getElementById('userRegisterForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        const formData = {
+            nombre: document.getElementById('newUserName').value,
+            email: document.getElementById('newUserEmail').value,
+            telefono: document.getElementById('newUserPhone').value,
+            password: document.getElementById('newUserPassword').value,
+            tipo: 'cliente'
+        };
+
+        if (formData.password !== document.getElementById('confirmUserPassword').value) {
+            alert('Las contraseñas no coinciden');
+            return;
+        }
+
+        fetch('register.php', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify(formData)
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.status === 'success') {
+                alert('Registro exitoso');
+                location.reload();
+            } else {
+                alert(data.message || 'Error al registrar');
+            }
+        })
+        .catch(error => {
+            console.error('Error:', error);
+            alert('Error al procesar la solicitud');
+        });
+    });
+
+    
+
+    // Manejo del formulario de registro de administrador
+    document.getElementById('adminRegisterForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        const formData = {
+            nombre: document.getElementById('newAdminName').value,
+            email: document.getElementById('newAdminEmail').value,
+            telefono: document.getElementById('newAdminPhone').value,
+            password: document.getElementById('newAdminPassword').value,
+            tipo: 'admin',
+            codigoVerificacion: document.getElementById('verificationCode').value
+        };
+
+        if (formData.password !== document.getElementById('confirmAdminPassword').value) {
+            alert('Las contraseñas no coinciden');
+            return;
+        }
+
+        fetch('register.php', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify(formData)
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.status === 'success') {
+                alert('Registro exitoso');
+                location.reload();
+            } else {
+                alert(data.message || 'Error al registrar');
+            }
+        })
+        .catch(error => {
+            console.error('Error:', error);
+            alert('Error al procesar la solicitud');
+        });
+    });
+});
+
+
+    </script>
+</body>
+</html>
